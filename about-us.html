@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word Unscramble Game - About Us</title>
+    <style>
+      :root {
+        --primary: #E81CFF;
+        --secondary: #40C9FF;
+        --success: #4caf50;
+        --danger: #f44336;
+        --warning: #ff9800;
+        --text-dark: #333;
+        --text-light: #fff;
+        --bg-light: #f4f6f9;
+        --card-bg: rgba(255, 255, 255, 0.95);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        min-height: 100vh;
+        color: var(--text-dark);
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      nav {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .logo a {
+        text-decoration: none;
+        color: rgb(12, 250, 103);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-light);
+        font-size: 1rem;
+        transition: color 0.3s;
+        font-weight: bold;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #ffd700;
+      }
+
+      .user-nav {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: var(--text-light);
+        font-size: 0.95rem;
+      }
+      .user-nav a {
+        color: #ffd700;
+        text-decoration: none;
+        font-weight: bold;
+        transition: opacity 0.3s;
+      }
+      .user-nav a:hover {
+        opacity: 0.8;
+      }
+      .user-avatar {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 5px 12px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--text-light) !important;
+        transition: background 0.3s;
+      }
+      .user-avatar:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      .main-content {
+        width: 100%;
+        max-width: 800px;
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        text-align: left;
+        animation: fadeIn 0.4s ease-out;
+        line-height: 1.8;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+      h2 {
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-top: 1.5rem;
+      }
+      p {
+        margin-bottom: 1.5rem;
+        font-size: 1.05rem;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.95rem;
+        background: rgba(0, 0, 0, 0.1);
+      }
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .footer-links {
+        margin: 5px 0;
+      }
+      .footer-links a {
+        color: var(--text-light);
+        text-decoration: none;
+        margin: 0 8px;
+        transition: color 0.3s;
+        font-weight: bold;
+      }
+      .footer-links a:hover {
+        color: #ffd700;
+      }
+      .footer-credit {
+        font-size: 0.8rem;
+        opacity: 0.7;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .main-content {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body onload="updateNavProfile()">
+    <!-- Navigation Menu -->
+    <nav>
+      <div class="logo"><a href="index.html">Word Unscramble</a></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">How to Play</a>
+        <a href="score.html">Leaderboard</a>
+      </div>
+      <div id="user-nav-container"></div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container">
+      <main class="main-content">
+        <h1
+          style="text-align: center; font-size: 2.5rem; margin-bottom: 1.5rem"
+        >
+          About Us
+        </h1>
+
+        <p style="text-align: center; font-size: 1.2rem; color: #555">
+          Welcome to <strong>Word Unscramble Game</strong>, your go-to
+          destination for brain-teasing puzzle fun!
+        </p>
+
+        <h2>Our Mission</h2>
+        <p>
+          Our goal is simple: to create an engaging, educational and highly
+          addictive word puzzle experience for players of all ages. Whether you
+          want to test your vocabulary, improve your spelling, or just kill some
+          time with a fun challenge, Word Unscramble is designed to keep your
+          brain sharp and entertained.
+        </p>
+
+        <h2>The Gameplay Experience</h2>
+        <p>
+          We believe that learning should be fun. That is why we combined
+          visually appealing image hints, a ticking clock to get your adrenaline
+          pumping and a categorized stage system which allows you to test your
+          knowledge on specific topics like Fruits, Animals and Countries.
+          Earning a spot on the Top 10 Leaderboard takes quick thinking and fast
+          clicking!
+        </p>
+
+        <h2>Meet the Developer</h2>
+        <p>
+          Word Unscramble Game was independently designed and developed by
+          <strong>MgThant</strong>. Built with a passion for clean web design
+          and interactive JavaScript mechanics, this project was created to
+          deliver a seamless, lightweight gaming experience directly in your
+          browser—no downloads or installations required.
+        </p>
+
+        <div style="text-align: center; margin-top: 2rem">
+          <p><strong>Ready to test your vocabulary? &#128522;</strong></p>
+          <button
+            style="
+              background: var(--primary);
+              color: white;
+              border: none;
+              padding: 12px 30px;
+              font-size: 1.2rem;
+              border-radius: 50px;
+              cursor: pointer;
+              font-weight: bold;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            "
+            onclick="window.location.href = 'index.html'"
+          >
+            Play Now
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 Word Unscramble Game. All Rights Reserved.</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a> | <a href="about.html">How to Play</a> |
+          <a href="score.html">Leaderboard</a> |
+          <a href="about-us.html">About Us</a> |
+          <a href="contact-us.html">Contact Us</a>
+        </div>
+        <p class="footer-credit">Designed & Developed by MgThant.</p>
+      </div>
+    </footer>
+
+    <script>
+      function updateNavProfile() {
+        const container = document.getElementById("user-nav-container");
+        if (!container) return;
+        const savedName = sessionStorage.getItem("wordGamePlayerName");
+        if (savedName && savedName !== "Player") {
+          container.innerHTML = `
+                    <div class="user-nav">
+                        <a href="profile.html" class="user-avatar" title="View Profile">
+                            👤 <span>${savedName}</span>
+                        </a>
+                        <a href="#" onclick="logoutUser()">Log Out</a>
+                    </div>
+                `;
+        } else {
+          container.innerHTML = "";
+        }
+      }
+      function logoutUser() {
+        sessionStorage.removeItem("wordGamePlayerName");
+        sessionStorage.removeItem("wordGameCategory");
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>

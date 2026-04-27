@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Unscramble Game - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <div class="logo"><a href="index.html">Word Unscramble</a></div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">How to Play</a>
+            <a href="score.html">Leaderboard</a>
+        </div>
+
+        <!-- User Profile Section -->
+        <div id="user-nav-container"></div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container">
+        
+        <main class="main-content">
+            
+            <!-- Welcome Section -->
+            <div id="home-intro">
+                
+                <!-- Carousel Section -->
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <img src="images/word_home1.jpg" alt="Word Game 1" class="carousel-slide">
+                        <img src="images/word_home2.jpg" alt="Word Game 2" class="carousel-slide">
+                        <img src="images/word_home3.avif" alt="Word Game 3" class="carousel-slide">
+                        <img src="images/word_home4.jpg" alt="Word Game 4" class="carousel-slide">
+                        <img src="images/word_home5.jpg" alt="Word Game 5" class="carousel-slide">
+                        <img src="images/word_home6.jpg" alt="Word Game 6" class="carousel-slide">
+                        <img src="images/word_home7.jpg" alt="Word Game 7" class="carousel-slide">
+                    </div>
+                </div>
+
+                <h1>Welcome to Word Unscramble Game!</h1>
+                <p>Test your vocabulary and speed in this fun and challenging puzzle game. Identify the image and unscramble the letters before time runs out!</p>
+                
+                <div style="margin: 20px 0;">
+                    <input type="text" id="playerName" placeholder="Enter your name" maxlength="15">
+                </div>
+                
+                <button class="btn" onclick="showCategorySelect()">Play Now</button>
+
+                <h3 style="margin-top: 30px;">Categories Available</h3>
+                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; font-size: 1.2rem;">
+                    <span>🍎 Fruits (Easy)</span> | 
+                    <span>🦁 Animals (Medium)</span> | 
+                    <span>🏳️ Countries (Hard)</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Word Unscramble Game. All Rights Reserved.</p>
+            
+            <div class="footer-links">
+                <a href="index.html">Home</a> |
+                <a href="about.html">How to Play</a> |
+                <a href="score.html">Leaderboard</a> |
+                <a href="about-us.html">About Us</a> |
+                <a href="contact-us.html">Contact Us</a>
+            </div>
+
+            <p class="footer-credit">Designed & Developed by MgThant.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
