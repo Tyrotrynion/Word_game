@@ -150,7 +150,7 @@ function updateUI() {
         livesContainer.innerHTML += i < lives ? '❤️' : '🤍';
     }
 
-    // IMAGE RENDER LOGIC
+    // Image render logic
     const imgContainer = document.getElementById('ui-image');
     let folderName = currentCategory;
     if (currentCategory === 'countries') folderName = 'flags';
@@ -238,15 +238,18 @@ function checkAnswer() {
     
     if (userWord === currentWord) {
         score += 5;
+        speakWord(currentWord, true); // Voice API Trigger: Correct Answer
         showStageResult("Correct!", "You earned 5 points.", "success");
     } else {
         lives--;
+        speakWord(currentWord, false); // Voice API Trigger: Wrong Answer
         showStageResult("Wrong!", `Incorrect answer. You lost a life.`, "error", currentWord);
     }
 }
 
 function handleTimeOut() {
     lives--;
+    speakWord(currentWord, false); // Voice API Trigger: Time Out
     showStageResult("Time's Up!", "You didn't finish in time. You lost a life.", "error", currentWord);
 }
 
@@ -444,4 +447,26 @@ function loadProfileScores() {
         `;
         tbody.appendChild(tr);
     });
+}
+
+// Voice API
+function speakWord(word, isCorrect) {
+    if ('speechSynthesis' in window) {
+        // Cancel any currently playing speech
+        window.speechSynthesis.cancel();
+
+        // Decide what the voice should say based on whether they won or lost
+        let textToSpeak = isCorrect ? `Correct! ${word}` : `Wrong! The answer was ${word}`;
+        
+        let speech = new SpeechSynthesisUtterance(textToSpeak);
+        
+        speech.volume = 1;     // Volume (0 to 1)
+        speech.rate = 1;       // Speed of speech (0.1 to 10)
+        speech.pitch = 1.2;    // Pitch (0 to 2)
+        speech.lang = 'en-US'; // Set language to ENG
+        
+        window.speechSynthesis.speak(speech);
+    } else {
+        console.log("Voice feature is not supported in this browser.");
+    }
 }
