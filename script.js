@@ -456,7 +456,7 @@ function speakWord(word, isCorrect) {
         window.speechSynthesis.cancel();
 
         // Decide what the voice should say based on whether they won or lost
-        let textToSpeak = isCorrect ? `Correct! ${word}` : `Wrong! The answer was ${word}`;
+        let textToSpeak = isCorrect ? `Correct! ${word}` : `The answer was ${word}`;
         
         let speech = new SpeechSynthesisUtterance(textToSpeak);
         
